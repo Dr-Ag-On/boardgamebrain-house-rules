@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e34">
+  <title>村规合集</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="app.js?v=3" defer></script>
+</head>
+<body>
+  <header class="banner">
+    <div class="wrap heading">
+      <div class="brand">
+        <span class="board-mark" aria-hidden="true"></span>
+        <h1>村规合集</h1>
+      </div>
+      <button id="add" class="primary" type="button"><span aria-hidden="true">＋</span> 新增变体</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="filters">
+      <label><span class="filter-label">查找变体</span>
+        <span class="search-field"><input id="search" type="search" placeholder="搜索游戏或规则"></span>
+      </label>
+      <label><span class="filter-label">按游戏浏览</span>
+        <select id="game-filter"><option value="">全部游戏</option></select>
+      </label>
+    </div>
+    <div class="list-toolbar">
+      <p id="status" role="status"></p>
+      <button id="reset-filters" type="button" hidden>清除筛选</button>
+    </div>
+    <div id="results"></div>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-head">
+      <h2 id="detail-title" tabindex="-1" autofocus></h2>
+      <form method="dialog"><button class="icon-button" aria-label="关闭明细">×</button></form>
+    </div>
+    <p id="detail-meta" class="meta"></p>
+    <p id="detail-body" class="rule-text"></p>
+    <div id="notes">
+      <h3>备注</h3>
+      <p id="detail-notes" class="rule-text"></p>
+    </div>
+    <div class="actions">
+      <button id="delete" class="danger" type="button">删除</button>
+      <button id="edit" class="primary" type="button">编辑</button>
+    </div>
+  </dialog>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="variant-form">
+      <h2 id="editor-title" tabindex="-1" autofocus></h2>
+      <div class="editor-grid">
+        <label>游戏<input name="game" list="games" required></label>
+        <label>类型<input name="type" list="types" required></label>
+        <label>简短标题<input name="title" required></label>
+        <label>状态
+          <select name="ruleStatus">
+            <option value="">未标记</option>
+            <option value="常用">常用</option>
+            <option value="试跑中">试跑中</option>
+            <option value="备选">备选</option>
+          </select>
+        </label>
+        <label class="full-width">列表摘要 <span class="meta">（选填）</span>
+          <input name="summary" placeholder="例如：买起始牌前扣 2 × (净胜场−1) M€">
+        </label>
+        <label class="full-width">明细<textarea name="body" rows="4" required></textarea></label>
+        <label class="full-width">备注 <span class="meta">（选填）</span><textarea name="notes" rows="2"></textarea></label>
+      </div>
+      <datalist id="games"></datalist>
+      <datalist id="types"></datalist>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="cancel" type="button">取消</button>
+        <button class="primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-delete" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <h2 id="confirm-title">删除变体？</h2>
+    <p id="confirm-message"></p>
+    <p id="delete-error" class="error" role="alert" hidden></p>
+    <form method="dialog" class="actions">
+      <button autofocus>取消</button>
+      <button id="confirm" class="danger solid" type="button">确认删除</button>
+    </form>
+  </dialog>
+
+  <template id="row-template">
+    <li><button type="button" class="variant">
+      <span class="variant-content">
+        <span class="variant-title"></span>
+        <span class="variant-summary"></span>
+        <span class="variant-meta">
+          <span class="type"></span>
+          <span class="rule-status"></span>
+        </span>
+      </span>
+      <span class="chevron" aria-hidden="true">›</span>
+    </button></li>
+  </template>
+</body>
+</html>
